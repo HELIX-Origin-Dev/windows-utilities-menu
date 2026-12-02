@@ -1,8 +1,0 @@
-Windows Registry Editor Version 5.00
-
-; ============================================================================
-; Windows Utilities Menu - Per-User (HKCU) Complete Registry Uninstall
-; Removes the Current-User Desktop context menu (no Administrator needed).
-; ============================================================================
-
-[-HKEY_CURRENT_USER\Software\Classes\DesktopBackground\Shell\WindowsUtilities]

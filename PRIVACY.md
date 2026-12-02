@@ -9,15 +9,15 @@
 
 ## Network Activity
 
-All core native Windows utilities operate locally using built-in Windows components. Outbound network connections occur **only** when triggered by Windows itself or when you explicitly opt in to installing optional Microsoft dependencies:
+All core native utilities operate locally. Outbound network connections occur **only** when triggered by Windows itself or when you explicitly run a network diagnostic, Defender update, or WinGet command:
 
 | Action | Upstream Source |
 | :--- | :--- |
-| DISM `/RestoreHealth` (when local component store repair fetches clean files) | Windows Update (managed by Windows `dism.exe`) |
-| Optional PowerShell 7 installation (`Install.bat` prompt) | Official `Microsoft.PowerShell` package via WinGet |
-| Optional Sysinternals Suite installation (`Install.bat` / `--with-sysinternals` / launcher prompt) | Official `Microsoft.Sysinternals.Suite` package via WinGet (or Microsoft Store `9P7KNL5RWT25`) |
+| DISM `/RestoreHealth` (when fetching clean component files) | Windows Update (managed by Windows `dism.exe`) |
+| `net-ping-test` (connectivity & latency check) | ICMP echo probes to your local default gateway, `1.1.1.1`, `8.8.8.8`, and `www.microsoft.com` |
+| `defender-update` (`Update-MpSignature`) | Microsoft Security Intelligence updates (managed by Microsoft Defender) |
+| WinGet maintenance actions (`winget-*`) | Official WinGet sources (managed by Windows `winget.exe`) |
 
 ## Local State
 
-- Installed scripts and generated `.reg` files are stored locally under `%ProgramData%\WindowsUtilitiesMenu\` and removed cleanly when you run `Uninstall.bat`.
-- System repair logs produced by Windows (`%SystemRoot%\Logs\DISM\dism.log` and `%SystemRoot%\Logs\CBS\CBS.log`) are standard native Windows logs and remain strictly local.
+- Optional diagnostic logs (`--log`) are written locally to `logs\windows-utilities-menu-YYYY-MM-DD.log` and automatically pruned after 30 days.

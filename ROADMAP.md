@@ -1,20 +1,18 @@
 # Roadmap
 
-Planned and completed milestones for **Windows Utilities Menu**.
+Completed and planned milestones for **Windows Utilities Menu**.
 
 ---
 
 ## Completed Milestones
 
-- [x] **Optional Per-User (`HKCU`) Context Menu Mode:** Install without Administrator privileges under `HKCU\Software\Classes\DesktopBackground\Shell\WindowsUtilities` + `%LocalAppData%\WindowsUtilitiesMenu\` (`--scope user` or `Install.bat` option `[2]`).
-- [x] **Shift+Right-Click (`Extended`) Variant:** `--extended-only` flag, `Install.bat` prompt, and standalone `.reg` toggles (`registry\optional\Win11_ShiftRightClick_Extended_*.reg`) so normal Desktop right-click stays clean.
-- [x] **WinGet Maintenance Actions:** Built-in pluggable module (`scripts\modules\07_winget.ps1`) adding `winget-list-upgrades`, `winget-upgrade-all` (confirmed), `winget-source-update`, and `winget-export`.
-- [x] **Optional Diagnostic Logging:** `--log [path]` backed by `scripts\logger.ps1` with daily rotation (`logs\windows-utilities-menu-YYYY-MM-DD.log`), `SESSION START` / `SESSION END` framing, and automatic 30-day pruning.
-- [x] **Pester 5 Unit Test Suite:** Full automated test suite under `tests\WindowsUtilitiesMenu.Tests.ps1` integrated into `.github\workflows\ci.yml`.
-- [x] **Pluggable External Tool Packs:** Auto-discovery of drop-in `scripts\modules\*.ps1` modules in `scripts\catalog.ps1` plus an example template (`scripts\modules\_example.disabled.ps1`).
-- [x] **Windows 11 Modern Top-Level Context Menu Bridge Blueprint:** Sparse MSIX manifest (`extras\win11-modern-menu\AppxManifest.xml`), registration helper (`extras\win11-modern-menu\register-sparse-package.ps1`), and architectural evaluation guide ([docs/developer/win11-modern-menu.md](docs/developer/win11-modern-menu.md)).
+- [x] **Sleek Compact PowerShell 7.x TUI & Headless CLI Dispatcher:** Flicker-free keyboard navigation (`↑/↓`, `1`–`9` hotkeys, `/` live search, live `D` Dry-Run and `L` Log toggles) plus `--run`, `--search`, `--list`, `--dry-run`, `--no-pause`, `--log`.
+- [x] **Extensive Native Windows 11 Management Suite (9 Categories · 67 Tools):** System Repair & Windows Update, Shell/UI/Audio, Network & NetOps, Storage & SMART Health, System Diagnostics & Event Logs, Security & Defender, Quick Admin Tools, Power/Battery/Boot, and WinGet Maintenance.
+- [x] **Pluggable Drop-In Module Loader:** Auto-discovery of `scripts\modules\*.ps1` packs with built-in `09_winget.ps1` and `_example.disabled.ps1`.
+- [x] **Safe `--dry-run` Mode & Optional Diagnostic Logging:** Full `WUM_DRY_RUN=1` coverage across all 67 catalog actions plus `--log [path]` daily rotation with 30-day pruning.
+- [x] **Pester 5 Unit & Integration Test Suite:** 100% dry-run-safe Pester 5 suite (`tests\WindowsUtilitiesMenu.Tests.ps1`) integrated into `.github\workflows\ci.yml`.
 
 ## Future Ideas
 
-- [ ] **Compiled Optional NativeAOT `IExplorerCommand` Companion Release:** Evaluate publishing a signed optional add-on DLL for users who want top-level compact Windows 11 menu placement without enabling classic mode.
-- [ ] **Curated Community Module Packs:** Optional downloadable module packs (e.g., NirSoft network/shell utilities, WSL/Hyper-V quick toggles).
+- [ ] **JSON / Report Export Mode:** Optional `--json` or snapshot export bundle (hardware, disk health, network, Defender, pending reboot) for troubleshooting reports.
+- [ ] **WSL & Hyper-V / Optional Features Module:** Dedicated pluggable module for managing Windows Optional Features, WSL distros, and Hyper-V/Sandbox status.

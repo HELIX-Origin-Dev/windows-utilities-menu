@@ -7,5 +7,5 @@ if "%WUM_DRY_RUN%"=="1" (
     exit /b 0
 )
 type nul | "%SystemRoot%\System32\clip.exe"
-endlocal
-exit /b %errorlevel%
+set "CLIP_ERR=%errorlevel%"
+endlocal & exit /b %CLIP_ERR%

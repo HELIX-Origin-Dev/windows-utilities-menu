@@ -27,5 +27,4 @@ echo   WinGet check completed ^(exit code %WG_ERR%^).
 echo ============================================================================
 echo.
 if not "%WUM_NO_PAUSE%"=="1" pause
-endlocal
-exit /b %WG_ERR%
+endlocal & exit /b %WG_ERR%

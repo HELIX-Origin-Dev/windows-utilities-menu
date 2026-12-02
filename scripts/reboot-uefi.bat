@@ -26,9 +26,8 @@ if not %errorlevel%==0 (
     call "%~dp0_common.bat" find_pwsh
     if not defined WUM_PS_EXE (
         echo [ERROR] Could not locate PowerShell for elevation.
-        pause
-        endlocal
-        exit /b 1
+        if not "%WUM_NO_PAUSE%"=="1" pause
+        endlocal & exit /b 1
     )
     echo Requesting Administrator privileges to trigger UEFI reboot...
     "%WUM_PS_EXE%" -NoProfile -Command "Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\shutdown.exe') -ArgumentList '/r','/fw','/t','0' -Verb RunAs"

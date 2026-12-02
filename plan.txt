@@ -4,237 +4,75 @@ WINDOWS UTILITIES MENU (WINDOWS 11) - PROJECT DESIGN & ARCHITECTURE PLAN
 
 1. PROJECT VISION & GOALS
 --------------------------------------------------------------------------------
-Build a modular, maintainable Batch + PowerShell 7.x utility suite for Windows 11
-that provides quick access to high-value native Windows maintenance tools and
-optional external tools (starting with the Microsoft Sysinternals Suite).
+Build an extensive, modular, portable PowerShell 7.x + Batch system management
+CLI and interactive TUI toolkit for Windows 11 exposing native Windows
+diagnostics, repair, shell, network, storage, security, power, boot, and WinGet
+utilities without external dependencies.
 
-The project operates in two seamless modes backed by a single unified engine:
-  1) Standalone Interactive Menu Mode
-     Run the launcher directly to browse categorized modules and execute tools
-     interactively in a terminal session.
+Operating Modes:
+  1) Compact Interactive TUI Mode
+     Run WindowsUtilitiesMenu.bat for flicker-free arrow-key & hotkey navigation,
+     '/' live search across all tools, live Dry-Run and Log toggles, and
+     aligned ADMIN / CLI-ID columns.
   2) Direct CLI Execution Mode (Headless / Flag-Driven)
-     Pass CLI flags to the launcher to execute any single utility directly
-     without displaying the interactive menu.
-  3) Optional Native Windows 11 Desktop Context Menu Integration
-     Install cascading right-click Desktop context menu entries (with official
-     process/program icons) that invoke the unified launcher via CLI flags for
-     scripted actions or direct executable launch where appropriate.
+     Pass CLI flags (--run, --search, --list, --dry-run, --no-pause, --log,
+     --help) to execute or filter commands directly without the menu.
 
 
 2. CORE ARCHITECTURAL PRINCIPLES
 --------------------------------------------------------------------------------
-- Single Source of Truth (Modular Catalog):
-  All categories, actions, CLI action IDs, elevation requirements, icon specs,
-  and execution handlers are defined in modular PowerShell 7 definitions so the
-  interactive menu, CLI dispatcher, and context menu generator never drift out
-  of sync.
+- Single Source of Truth (Modular Catalog + Pluggable Modules):
+  scripts\catalog.ps1 defines 8 built-in native categories and auto-discovers
+  drop-in modules under scripts\modules\*.ps1 (shipping 09_winget.ps1).
 
 - PowerShell 7.x First:
-  Target PowerShell 7.x (pwsh.exe) as the primary scripting runtime rather than
-  legacy Windows PowerShell 5.1. Detect pwsh.exe automatically, offer one-click
-  WinGet installation (Microsoft.PowerShell) when absent, and avoid relying on
-  deprecated Windows PowerShell 5.1 features.
+  Target PowerShell 7.x (pwsh.exe) for the CLI/TUI dispatcher and domain
+  handlers under scripts\ps\*.ps1, with clean UAC elevation only when required.
 
-- Zero-Friction External Tool Integration:
-  Optional external suites (such as Microsoft Sysinternals Suite) must expose
-  individual, useful utilities inside their own dedicated submenu/category. If
-  a user enables an external suite during setup (or invokes one of its tools)
-  and it is not installed, the installer/launcher automatically installs it via
-  WinGet (with Microsoft Store fallback) so it works out of the box.
+- Native Windows 11 Tooling Only:
+  Every built-in action relies strictly on native Windows 11 executables,
+  services, CIM/WMI, PowerShell modules, and WinGet.
 
-- Authentic Official Icons:
-  Every context menu entry uses the official icon from its corresponding
-  Windows binary/DLL or resolved application executable (e.g., WindowsTerminal,
-  Taskmgr, explorer, regedit, filemgmt, devmgr, Sysinternals .exe icons).
-
-- Safe, Reversible, Local-Only Deployment:
-  Helper scripts deploy to %ProgramData%\WindowsUtilitiesMenu. No machine-
-  specific paths or usernames are committed to tracked files. Uninstallation
-  cleanly removes all registry keys and deployed files.
+- Safe Dry-Run Testing:
+  Support --dry-run (WUM_DRY_RUN=1) across every action so all 67 catalog
+  actions and Pester 5 tests execute end-to-end with zero host modifications.
 
 
-3. UNIFIED CLI & MENU DISPATCH DESIGN
+3. UTILITY MODULE CATALOG (9 CATEGORIES · 67 ACTIONS)
 --------------------------------------------------------------------------------
-Primary Entry Point:
-  WindowsUtilitiesMenu.bat  -->  invokes scripts\menu.ps1 via pwsh.exe
+Module 01: System Repair (7)
+  dism-repair, sfc-scan, full-repair, dism-cleanup, wu-status, wu-reset,
+  chkdsk-scan
 
-Supported CLI Interface:
-  WindowsUtilitiesMenu.bat
-      Opens the interactive categorized menu.
+Module 02: Shell, UI & Audio (7)
+  restart-explorer, restart-start-menu, restart-shell-all, refresh-icon-cache,
+  kill-frozen-tasks, restart-audio, restart-search
 
-  WindowsUtilitiesMenu.bat --run <action-id> [--no-pause]
-      Executes the specified utility directly without showing the menu.
-      Handles UAC elevation automatically when the action requires Admin.
+Module 03: Network & NetOps (8)
+  flush-dns, net-info, net-ports, net-ping-test, net-renew-ip,
+  net-reset-stack, wifi-profiles, hosts-open
 
-  WindowsUtilitiesMenu.bat --list
-      Lists all available modules and CLI action IDs.
+Module 04: Storage & Cleanup (8)
+  disk-health, clear-temp, clear-clipboard, empty-recycle-bin, disk-cleanup,
+  storage-sense, trim-drives, reset-print-spooler
 
-  WindowsUtilitiesMenu.bat --sysinternals <tool-id>
-      Launches a specific Sysinternals utility directly (auto-detecting its
-      installed path or offering WinGet auto-install if missing).
+Module 05: System Diagnostics (8)
+  sys-overview, top-processes, event-errors, startup-apps, driver-audit,
+  reliability-monitor, directx-diag, sys-info-gui
 
-  WindowsUtilitiesMenu.bat --install-menu [--with-sysinternals] [--classic-menu]
-      Deploys scripts and installs the native Desktop context menu.
+Module 06: Security & Defender (7)
+  defender-status, defender-update, defender-quick-scan, firewall-status,
+  tpm-bitlocker, local-accounts, security-center
 
-  WindowsUtilitiesMenu.bat --uninstall-menu [--restore-win11-menu]
-      Removes the native Desktop context menu and deployed files.
+Module 07: Quick Admin Tools (9)
+  terminal-admin, task-manager, resource-monitor, services, event-viewer,
+  device-manager, disk-mgmt, task-scheduler, registry-editor
 
-  WindowsUtilitiesMenu.bat --help
-      Prints CLI usage and examples.
+Module 08: Power & Boot (8)
+  restart-gpu-driver, power-plans, battery-report, sleep-study, energy-report,
+  hibernation-toggle, toggle-safe-mode, reboot-uefi
 
-How Native Context Menu Uses CLI Flags:
-  - Scripted utilities invoke:
-      cmd.exe /c ""%ProgramData%\WindowsUtilitiesMenu\WindowsUtilitiesMenu.bat" --run <action-id>"
-  - Native Windows GUI tools (Task Manager, Services, Device Manager, Event
-    Viewer, Resource Monitor, Registry Editor) can launch directly or via
-    --run <action-id> for consistent behavior.
-  - Resolved Sysinternals tools launch their resolved .exe directly (zero
-    console flash + official embedded icon) or fall back to:
-      --sysinternals <tool-id>
-
-
-4. UTILITY MODULE CATALOG
---------------------------------------------------------------------------------
-Each module lives as a clean, self-contained script/module definition under
-scripts\modules\ (or scripts\) registered into the central catalog.
-
-Module 01: System Repair (Admin)
-  - dism-repair          : DISM Image Health Check, Scan & RestoreHealth
-  - sfc-scan             : System File Checker (sfc /scannow)
-  - full-repair          : Combined DISM RestoreHealth + SFC /scannow
-  - dism-cleanup         : DISM WinSxS Analyze & StartComponentCleanup
-
-Module 02: Shell & UI Fixes
-  - restart-explorer     : Restart File Explorer (explorer.exe)
-  - restart-start-menu   : Restart Start Menu, Shell Experience & Search Host
-                           (StartMenuExperienceHost, ShellExperienceHost, SearchHost)
-  - restart-shell-all    : Restart File Explorer + Start Menu + Search together
-  - refresh-icon-cache   : Rebuild Windows 11 Icon & Thumbnail Cache
-                           (IconCache.db, iconcache_*.db, thumbcache_*.db, ie4uinit)
-  - kill-frozen-tasks    : Kill Not Responding tasks (with optional Admin retry)
-
-Module 03: Network & System Cleanup
-  - flush-dns            : Flush DNS Resolver Cache (ipconfig /flushdns)
-  - clear-temp           : Clean user %TEMP% (and optionally %SystemRoot%\Temp)
-  - reset-print-spooler  : Stop Spooler, clear stuck print queue, restart Spooler
-  - clear-clipboard      : Clear current Windows clipboard
-
-Module 04: Quick Admin Tools
-  - terminal-admin       : Launch elevated Windows Terminal (prefers pwsh.exe)
-  - task-manager         : Task Manager (taskmgr.exe)
-  - resource-monitor     : Resource Monitor (resmon.exe)
-  - services             : Services MMC (services.msc)
-  - event-viewer         : Event Viewer MMC (eventvwr.msc)
-  - device-manager       : Device Manager MMC (devmgmt.msc)
-  - registry-editor      : Registry Editor (regedit.exe)
-
-Module 05: Power & Boot
-  - restart-gpu-driver   : Trigger native Win+Ctrl+Shift+B GPU driver reset
-                           via PowerShell 7 Win32 SendInput (safe key-up finally)
-  - reboot-uefi          : Confirmed reboot directly into UEFI/BIOS firmware
-  - toggle-safe-mode     : Inspect & toggle BCD Safe Mode (Minimal / Network / Normal)
-
-Module 06: External Tools - Sysinternals Suite (Optional Submenu)
-  Auto-installed via WinGet (Microsoft.Sysinternals.Suite; msstore fallback
-  9P7KNL5RWT25) when enabled and not already present. Individual curated tools:
-  - sys-procexp          : Process Explorer (procexp64.exe / procexp.exe)
-  - sys-autoruns         : Autoruns - Startup Manager (Autoruns64.exe / Autoruns.exe)
-  - sys-procmon          : Process Monitor (Procmon64.exe / Procmon.exe)
-  - sys-tcpview          : TCPView - Active Connections (tcpview64.exe / tcpview.exe)
-  - sys-rammap           : RAMMap - Physical Memory Analyzer (RAMMap64.exe / RAMMap.exe)
-  - sys-vmmap            : VMMap - Virtual Memory Analyzer (vmmap64.exe / vmmap.exe)
-  - sys-diskview         : DiskView - Disk Sector Map (DiskView64.exe / DiskView.exe)
-  - sys-winobj           : WinObj - Object Manager Viewer (Winobj64.exe / Winobj.exe)
-  - sys-dbgview          : DebugView - Debug Output Monitor (Dbgview.exe)
-  - sys-zoomit           : ZoomIt - Screen Zoom & Annotate (ZoomIt64.exe / ZoomIt.exe)
-
-Future Extensibility (External Tools):
-  The modular catalog supports dropping additional external tool modules (e.g.,
-  WinGet upgrade helper, NirSoft tools, Windows Sandbox/WSL shortcuts) as new
-  module definitions without modifying core menu/dispatcher logic.
-
-
-5. NATIVE WINDOWS 11 CONTEXT MENU DESIGN
---------------------------------------------------------------------------------
-Registry Location:
-  HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities
-
-Cascading Structure:
-  Uses native Windows 10/11 "SubCommands"="" with ordered child subkeys under
-  \shell\ (00_, 01_, 02_, ...) and CommandFlags=dword:00000020 / 00000040 for
-  clean visual separators:
-    System Utilities
-      ├── Open Interactive Menu (PowerShell 7)
-      ├── ─────────────────────────────────────
-      ├── System Repair          -> DISM, SFC, Full Repair, Component Cleanup
-      ├── Shell & UI Fixes       -> Restart Explorer, Restart Start Menu,
-      │                             Restart Shell (All), Refresh Icon Cache,
-      │                             Kill Frozen Tasks
-      ├── Network & Cleanup      -> Flush DNS, Clear Temp, Print Spooler, Clipboard
-      ├── ─────────────────────────────────────
-      ├── Quick Admin Tools      -> Terminal (Admin), TaskMgr, ResMon, Services,
-      │                             EventVwr, DevMgmt, Regedit
-      ├── Power & Boot           -> Restart GPU Driver, Reboot UEFI, Safe Mode
-      ├── ─────────────────────────────────────
-      └── Sysinternals Suite     -> 10 individual Sysinternals tools (optional)
-
-Windows 11 Classic Context Menu Option:
-  Because classic DesktopBackground\Shell verbs appear under "Show more options"
-  (Shift+F10) on stock Windows 11, optional registry toggles are included:
-    - Enable classic right-click menu:
-      HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32
-    - Restore default Windows 11 compact menu (removes the CLSID override)
-
-Icon Resolution Strategy:
-  - Native Windows tools reference verified %SystemRoot% binaries/DLLs directly.
-  - Store/MSIX apps (Windows Terminal, Store Sysinternals) cannot supply icons
-    from zero-byte WindowsApps execution aliases, so the installer resolves
-    actual InstallLocation / WinGet Packages paths and injects real .exe icon
-    references into the generated installed .reg files.
-
-
-6. PLANNED REPOSITORY STRUCTURE
---------------------------------------------------------------------------------
-windows-utilities-menu/
-├── plan.txt                         # This canonical architecture & design plan
-├── README.md                        # Repository overview, CLI usage, install & uninstall docs
-├── README.txt                       # Plain-text release package guide (shipped in release ZIP)
-├── WindowsUtilitiesMenu.bat         # Unified entry point (Interactive Menu + CLI flags)
-├── Install.bat                      # Interactive context menu & dependency installer
-├── Uninstall.bat                    # Clean uninstaller (registry + deployed files)
-├── .gitattributes                   # Enforces CRLF for .bat/.reg/.ps1
-├── .gitignore                       # Ignores local temp/editor artifacts
-├── scripts/
-│   ├── _common.bat                  # Shared elevation (UAC) & pwsh.exe discovery
-│   ├── menu.ps1                     # Unified PowerShell 7 CLI dispatcher + TUI menu
-│   ├── catalog.ps1                  # Central modular catalog of all categories & actions
-│   ├── configure-menu.ps1           # Generates tailored .reg files & resolves icons/WinGet
-│   ├── restart-gpu-driver.ps1       # Win32 SendInput GPU reset helper
-│   └── <utility>.bat                # Individual modular utility scripts invoked by catalog
-└── registry/
-    ├── WindowsUtilities_Install.reg
-    ├── WindowsUtilities_Uninstall.reg
-    └── optional/
-        ├── Sysinternals_Add.reg
-        ├── Sysinternals_Remove.reg
-        ├── Win11_Classic_ContextMenu_Enable.reg
-        └── Win11_Classic_ContextMenu_Restore_Default.reg
-
-
-7. ALIGNMENT CHECKLIST (CURRENT STATE -> TARGET PLAN)
---------------------------------------------------------------------------------
-[x] Modular native utility batch/PowerShell 7 scripts created and CRLF-normalized
-[x] Official Windows 11 DLL/EXE icons verified against live Windows 11 binaries
-[x] Optional Sysinternals Suite submenu with 10 individual utilities & auto-install
-[x] Optional Windows 11 classic right-click menu toggle (.reg + installer prompt)
-[x] Standalone PowerShell 7 interactive menu (WindowsUtilitiesMenu.bat + menu.ps1)
-[x] Refactor scripts\catalog.ps1 as the single source of truth for modules/actions
-[x] Add full CLI flag routing to WindowsUtilitiesMenu.bat & scripts\menu.ps1
-    (--run <id>, --list, --sysinternals <id>, --install-menu, --uninstall-menu, --help)
-[x] Split "Restart File Explorer" and "Restart Start Menu" into distinct actions
-    (while keeping a combined "Restart Explorer & Start Menu" option)
-[x] Wire context menu .reg commands to invoke WindowsUtilitiesMenu.bat --run <id>
-    so context menu entries run directly through the unified CLI without showing
-    the interactive menu
-[x] Validate all CLI flags, generated .reg files, PowerShell 7 AST, and batch syntax
+Module 09: WinGet Maintenance (Pluggable: scripts\modules\09_winget.ps1) (5)
+  winget-list-upgrades, winget-upgrade-all, winget-source-update,
+  winget-export, winget-info
 ================================================================================

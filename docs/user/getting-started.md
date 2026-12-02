@@ -2,14 +2,14 @@
 
 ## Prerequisites
 
-- **Windows 11** (64-bit / x64)
+- **Windows 11** (`x64` or `ARM64`)
 - **PowerShell 7.x (`pwsh.exe`)** — Install via WinGet:
   ```powershell
   winget install --id Microsoft.PowerShell --source winget
   ```
-- **Administrator privileges** — Required only when installing/uninstalling the Desktop context menu or running elevated repair/boot utilities (requested automatically via UAC).
+- **Administrator privileges** — Not required for browsing the menu or running read-only/standard utilities; requested automatically via UAC only for elevated repair, network, storage, security, and boot actions.
 
-## Option 1: Run Without Installing (Interactive Menu)
+## Option 1: Interactive Terminal UI
 
 Extract the release ZIP (or clone the repository) and run:
 
@@ -17,29 +17,26 @@ Extract the release ZIP (or clone the repository) and run:
 WindowsUtilitiesMenu.bat
 ```
 
-Select any module number (`1`–`6`) to launch tools interactively, or press `C` to open the built-in **Desktop Context Menu Manager**.
+Keyboard controls:
+- **`↑` / `↓`** (or `j` / `k`) — Move selection
+- **`Enter`** or **`1`–`9`** — Open category or run utility immediately
+- **`/`** — Open live search across all 67 tools
+- **`D`** — Toggle live Dry-Run preview mode (zero system changes)
+- **`L`** — Toggle daily diagnostic logging
+- **`B` / `Esc` / `←`** — Return to Main Menu; **`Q`** — Quit
 
-## Option 2: Run Single Actions via CLI
+## Option 2: Direct CLI, Search & Dry-Run Execution
 
-Pass `--run <action-id>` to run any utility directly without displaying the menu:
+Pass `--run <action-id>` to run any utility directly without showing the menu, `--search <query>` to filter tools, or append `--dry-run` to preview without making system changes:
 
 ```bat
 WindowsUtilitiesMenu.bat --list
+WindowsUtilitiesMenu.bat --search disk
+WindowsUtilitiesMenu.bat --run sys-overview
 WindowsUtilitiesMenu.bat --run restart-start-menu --no-pause
-WindowsUtilitiesMenu.bat --run dism-repair
-WindowsUtilitiesMenu.bat --sysinternals procexp
+WindowsUtilitiesMenu.bat --run dism-repair --dry-run
 ```
 
-See the [CLI reference](cli-reference.md) for all flags and action IDs.
+## Option 3: Custom Drop-In Modules
 
-## Option 3: Install the Desktop Right-Click Menu
-
-Run `Install.bat` (or `WindowsUtilitiesMenu.bat --install-menu --with-sysinternals --classic-menu`):
-
-1. Copies runtime scripts to `%ProgramData%\WindowsUtilitiesMenu\`.
-2. Resolves official icons (including Store-installed `WindowsTerminal.exe`).
-3. Imports the cascading `System Utilities` Desktop context menu.
-4. Optionally installs **Microsoft Sysinternals Suite** via WinGet (if missing) and adds its 10-tool submenu.
-5. Optionally enables the Windows 11 classic right-click menu.
-
-To remove everything cleanly, run `Uninstall.bat` or `WindowsUtilitiesMenu.bat --uninstall-menu`.
+Copy `scripts\modules\_example.disabled.ps1` to `scripts\modules\10_custom_tools.ps1` (or any filename not starting with `_` and not ending with `.disabled.ps1`) to add your own actions to both the interactive menu and CLI automatically. See [Extending modules & tools](../developer/extending.md).

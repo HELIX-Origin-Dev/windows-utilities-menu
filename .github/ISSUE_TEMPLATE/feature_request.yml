@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new native Windows 11 utility, external tool integration, CLI flag, or context menu enhancement.
+description: Suggest a new native Windows 11 utility, pluggable module, or CLI enhancement.
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -9,10 +9,8 @@ body:
       label: Feature Category
       options:
         - Native Windows 11 Utility Action
-        - External Tool / Suite Integration (Sysinternals, WinGet, etc.)
-        - CLI Flag / Headless Automation
-        - Desktop Context Menu / Icon Enhancement
-        - Installer / Uninstaller Improvement
+        - Pluggable Module (scripts\modules\*.ps1)
+        - CLI Flag / Dry-Run / Headless Automation
         - Documentation / CI / Release Packaging
         - Other
     validations:
@@ -30,7 +28,7 @@ body:
     id: proposal
     attributes:
       label: Proposed Solution
-      description: Describe how you envision this working (CLI action ID, interactive menu category, context menu placement, icon, elevation needs).
+      description: Describe how you envision this working (CLI action ID, interactive menu category, dry-run behavior, elevation needs).
     validations:
       required: true
 
@@ -40,4 +38,4 @@ body:
       label: Design Alignment
       options:
         - label: Works via both interactive menu and CLI flag (--run <id>)
-        - label: Uses official Windows/application icons and safe defaults
+        - label: Supports --dry-run safely and uses built-in Windows 11 / PowerShell 7 tooling

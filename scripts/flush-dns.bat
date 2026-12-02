@@ -25,5 +25,4 @@ if %DNS_ERR%==0 (
 )
 echo.
 if not "%WUM_NO_PAUSE%"=="1" timeout /t 3 /nobreak >nul
-endlocal
-exit /b %DNS_ERR%
+endlocal & exit /b %DNS_ERR%

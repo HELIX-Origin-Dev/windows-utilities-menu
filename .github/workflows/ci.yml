@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: PowerShell 7 Syntax, Lint, CLI, Registry & Docs
+    name: PowerShell 7 Syntax, Lint, Pester 5 & Docs
     runs-on: windows-latest
     defaults:
       run:
@@ -31,8 +31,8 @@ jobs:
           $ErrorActionPreference = "Stop"
 
           $AllPs1 = Get-ChildItem -Path ".\scripts" -Filter "*.ps1" -Recurse -File | Sort-Object FullName
-          if ($AllPs1.Count -lt 4) {
-            throw "Expected at least 4 .ps1 scripts under scripts\, found $($AllPs1.Count)."
+          if ($AllPs1.Count -lt 15) {
+            throw "Expected at least 15 .ps1 scripts under scripts\, found $($AllPs1.Count)."
           }
 
           foreach ($File in $AllPs1) {

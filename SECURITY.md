@@ -13,31 +13,24 @@ Only the latest release on the default branch is actively maintained with securi
 
 ## Security Design Principles
 
-This project manages native Windows 11 administrative utilities and Desktop shell registry entries with transparent, auditable scripts:
-
 1. **Least Privilege & Scoped Elevation:**
-   - Interactive browsing (`WindowsUtilitiesMenu.bat`) and non-admin utilities (Restart File Explorer, Restart Start Menu, Refresh Icon Cache, Clear Clipboard, Flush DNS, GPU driver reset, Task Manager, etc.) run without Administrator privileges.
-   - Elevation via UAC is requested only for actions that require it (DISM, SFC, Print Spooler, BCD Safe Mode, UEFI reboot, and `HKLM` context menu installation/uninstallation).
+   - Interactive browsing (`WindowsUtilitiesMenu.bat`) and standard/read-only utilities run **without Administrator privileges**.
+   - Elevation via UAC is requested only for actions that genuinely require it (DISM, SFC, Windows Update reset, online `chkdsk`, Audio/Search service restarts, Flush DNS, DHCP/Winsock reset, Hosts editor, TRIM, Print Spooler, Defender update/scan, TPM/BitLocker status, Sleep/Energy reports, Hibernation toggle, BCD Safe Mode, UEFI reboot, elevated Windows Terminal).
 2. **Explicit Confirmation for Disruptive Actions:**
-   - Operations that restart the machine or alter boot entries (`reboot-uefi.bat`, `toggle-safe-mode.bat`) require explicit interactive confirmation before executing.
-3. **Official Upstream Packages Only:**
-   - Optional automatic installations (`Microsoft.PowerShell` and `Microsoft.Sysinternals.Suite` / `9P7KNL5RWT25`) use Microsoft's official WinGet and Microsoft Store channels exclusively.
-4. **Scoped Registry & Filesystem Boundaries:**
-   - Registry installation and removal are strictly scoped to `HKLM\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities` (plus optional per-user Windows 11 classic context menu CLSID override in `HKCU`).
-   - Deployed scripts live exclusively under `%ProgramData%\WindowsUtilitiesMenu\` and are cleanly removed by `Uninstall.bat`.
+   - Operations that restart the machine, alter boot or network stack settings, clear caches/Recycle Bin, or bulk-upgrade packages (`reboot-uefi.bat`, `toggle-safe-mode.bat`, `wu-reset`, `net-reset-stack`, `empty-recycle-bin`, `winget-upgrade-all.bat`) require explicit interactive confirmation before executing.
+3. **Built-In Windows 11 Tooling Only:**
+   - Core actions invoke built-in Windows 11 system executables directly with explicit paths and zero external archive downloads or registry installs.
+4. **Safe Dry-Run Verification:**
+   - Every catalog action honors `--dry-run` (`WUM_DRY_RUN=1`) so scripts and CI checks can verify behavior without mutating the host system.
 
 ---
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability (for example: command injection in batch/PowerShell argument handling, privilege escalation, unsafe registry writes, or unsafe file deletion):
+If you discover a security vulnerability:
 
 1. **Do not** open a public GitHub issue with exploit details.
 2. Use **GitHub Private Vulnerability Reporting** (under the repository's **Security** tab -> **Advisories** -> **Report a vulnerability**) if enabled, or contact the repository maintainer directly.
-3. Include:
-   - Affected script(s) or `.reg` file(s) and version/commit hash
-   - Reproduction steps or proof of concept
-   - Expected vs. actual security impact
-   - Suggested remediation (if known)
+3. Include affected script(s), version/commit hash, reproduction steps, and security impact.
 
-We aim to acknowledge reports within **72 hours** and provide a fix or mitigation plan as quickly as possible.
+This is a personal hobby project maintained on a best-effort basis. There is no guaranteed response window or timeline — reports will be reviewed and addressed when the maintainer is able.

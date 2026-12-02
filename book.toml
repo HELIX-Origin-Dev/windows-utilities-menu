@@ -1,7 +1,7 @@
 [book]
 title = "Windows Utilities Menu"
 authors = ["HELIX-Origin-Dev"]
-description = "Documentation for the modular PowerShell 7.x & Batch Windows 11 Utilities Menu with optional Desktop context menu integration."
+description = "Documentation for the modular PowerShell 7.x & Batch Windows 11 Utilities Menu."
 src = "docs"
 language = "en"
 

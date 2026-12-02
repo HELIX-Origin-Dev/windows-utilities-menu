@@ -1,19 +1,26 @@
 # Extending Modules & Tools
 
-## Adding a New Native Utility
+## Adding a Drop-In Pluggable Module (`scripts/modules/*.ps1`)
 
-1. **Create the script** under `scripts\<action-id>.bat` (and an optional companion `.ps1` if PowerShell 7 Win32/CIM APIs are helpful):
-   - Use `call "%~dp0_common.bat" require_admin "%~f0"` if the action requires elevation.
-   - Respect `if not "%WUM_NO_PAUSE%"=="1"` before trailing `pause` or `timeout` commands so `--no-pause` works cleanly.
-   - Save with Windows CRLF line endings.
-2. **Register it in `scripts\catalog.ps1`**:
-   - Add an entry under the appropriate module's `Items` array with a unique `Id`, `MenuKey`, ordered `RegSubKey`, `Label`, `Type = 'Batch'`, `Script`, verified `Icon`, `SeparatorBefore`, and `RequiresAdmin`.
-3. **Sync the static template** in `registry\WindowsUtilities_Install.reg` (or generate via `Build-CoreMenuReg`).
-4. **Update documentation**: `README.md`, `README.txt`, `docs\user\cli-reference.md`, and `CHANGELOG.md` under `[Unreleased]`.
+Any file matching `scripts\modules\*.ps1` that does **not** start with `_` and does **not** end with `.disabled.ps1` is automatically loaded by `scripts\catalog.ps1`:
 
-## Adding a New External Tool Suite
+1. Copy `scripts\modules\_example.disabled.ps1` to e.g. `scripts\modules\10_custom.ps1`.
+2. Return a module hashtable with `MenuKey`, `ModuleId`, `Name`, `Description`, `Optional`, and `Items`.
+3. Each item supports `Type = 'PowerShell'` (`Script = 'ps\your-domain.ps1'; Action = 'your-id'`), `Type = 'Batch'` (`Script = 'your-script.bat'`), or `Type = 'NativeExe'` (`Exe = '...'; Args = @()`).
+4. Run `WindowsUtilitiesMenu.bat --list` to confirm automatic discovery.
 
-1. Add a new optional module in `scripts\catalog.ps1` with `Optional = $true` and a new ordered `RegSubKey` (e.g., `07_CustomSuite`).
-2. Add discovery / WinGet auto-install helpers and a `.reg` builder in `scripts\configure-menu.ps1`.
-3. Add matching static templates under `registry\optional\`.
-4. Verify all checks pass in CI (`.github\workflows\ci.yml`).
+## Adding a New PowerShell 7 Action (`scripts/ps/*.ps1`)
+
+1. Dot-source `scripts\ps\_ui-helpers.ps1` for consistent banners (`Write-ActionBanner`), confirmations (`Confirm-WumAction`), and pause handling (`Wait-WumFinish`).
+2. Accept `-Action`, `-DryRun`, and `-NoPause`, and exit `0` with `[DRY-RUN]` output immediately when `$DryRun -or ($env:WUM_DRY_RUN -eq '1')`.
+3. Register the item in `scripts\catalog.ps1` (or a pluggable module) with `RequiresAdmin = $true` if elevation is required — `scripts\menu.ps1` handles UAC elevation automatically.
+
+## Adding a New Batch Utility Script (`scripts/*.bat`)
+
+1. Create `scripts\<action-id>.bat` with Windows CRLF line endings:
+   - Call `call "%~dp0_common.bat" require_admin "%~f0"` if Administrator privileges are required.
+   - Call `call "%~dp0_common.bat" banner "Your Tool Title"`.
+   - Honor `if "%WUM_DRY_RUN%"=="1"` immediately after the banner so `--dry-run` tests remain 100% safe.
+   - Honor `if not "%WUM_NO_PAUSE%"=="1"` before trailing `pause` or `timeout` commands.
+2. Register the action in `scripts\catalog.ps1` or a pluggable `scripts\modules\*.ps1` module.
+3. Update `README.md`, `README.txt`, `docs\user\cli-reference.md`, and `CHANGELOG.md` under `[Unreleased]`.

@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a defect in the interactive menu, CLI flags, utility scripts, Desktop context menu, or Sysinternals integration.
+description: Report a defect in the interactive menu, CLI flags, utility scripts, or pluggable modules.
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
@@ -13,14 +13,15 @@ body:
     attributes:
       label: Affected Component
       options:
-        - WindowsUtilitiesMenu.bat / scripts\menu.ps1 (CLI & Interactive Menu)
-        - Install.bat / Uninstall.bat / scripts\configure-menu.ps1
-        - System Repair Scripts (DISM / SFC)
-        - Shell & UI Scripts (Explorer / Start Menu / Icon Cache / Kill Frozen Tasks)
-        - Network & Cleanup Scripts (DNS / Temp / Print Spooler / Clipboard)
-        - Quick Admin Tools / Power & Boot (Terminal / GPU Reset / UEFI / Safe Mode)
-        - Sysinternals Suite Submenu & Auto-Install
-        - Registry Templates (registry\*.reg)
+        - WindowsUtilitiesMenu.bat / scripts\menu.ps1 (CLI, TUI & Search)
+        - System Repair & Windows Update (DISM / SFC / WU / chkdsk)
+        - Shell, UI & Audio Fixes (Explorer / Start Menu / Icons / Audio / Search)
+        - Network & NetOps (DNS / IP / Ports / Ping / DHCP / Winsock / Wi-Fi)
+        - Storage & Cleanup (Disk Health / Temp / Recycle Bin / TRIM / Spooler)
+        - System Diagnostics (OS Overview / Top Processes / Events / Startup / Drivers)
+        - Security & Defender (Defender / Firewall / TPM & BitLocker / Accounts)
+        - Quick Admin Tools & Power / Boot (Terminal / Plans / Battery / Sleep / UEFI)
+        - WinGet Maintenance / Pluggable Modules (scripts\modules\*.ps1)
         - Documentation / Release Packaging
     validations:
       required: true
@@ -54,7 +55,7 @@ body:
     attributes:
       label: Steps to Reproduce
       placeholder: |
-        1. Run `WindowsUtilitiesMenu.bat --run ...` or click Desktop -> System Utilities -> ...
+        1. Run `WindowsUtilitiesMenu.bat --run ...` or select module ... in the interactive menu
         2. Observe error...
     validations:
       required: true

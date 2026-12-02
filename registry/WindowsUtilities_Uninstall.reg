@@ -1,9 +1,0 @@
-Windows Registry Editor Version 5.00
-
-; ============================================================================
-; Windows Utilities Menu - Complete Registry Uninstall
-; Removes the System Utilities Desktop context menu and all submenus
-; (including the optional Sysinternals Suite submenu if installed).
-; ============================================================================
-
-[-HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities]

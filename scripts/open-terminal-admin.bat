@@ -5,8 +5,8 @@ REM Launch Windows Terminal as Administrator (prefers PowerShell 7 when installe
 call "%~dp0_common.bat" find_pwsh
 if not defined WUM_PS_EXE (
     echo [ERROR] Could not locate PowerShell to launch elevated Windows Terminal.
-    pause
-    exit /b 1
+    if not "%WUM_NO_PAUSE%"=="1" pause
+    endlocal & exit /b 1
 )
 
 set "WUM_DESKTOP=%USERPROFILE%\Desktop"

@@ -81,7 +81,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          foreach ($Req in @("README.txt", "WindowsUtilitiesMenu.bat", "Install.bat", "Uninstall.bat", "registry", "scripts")) {
+          foreach ($Req in @("README.txt", "WindowsUtilitiesMenu.bat", "scripts")) {
             if (-not (Test-Path -LiteralPath $Req)) {
               throw "Required runtime path missing: $Req"
             }
@@ -113,15 +113,15 @@ jobs:
           if (Test-Path $DistDir)  { Remove-Item -Path $DistDir  -Recurse -Force }
           New-Item -ItemType Directory -Path $StageDir, $DistDir -Force | Out-Null
 
-          # Strict allowlist: ship ONLY runtime files + README.txt (omit all .md, docs\, .github\, book\, plan.txt, etc.)
-          Copy-Item -LiteralPath "README.txt", "WindowsUtilitiesMenu.bat", "Install.bat", "Uninstall.bat" -Destination $StageDir -Force
-          Copy-Item -LiteralPath "registry", "scripts" -Destination $StageDir -Recurse -Force
+          # Strict allowlist: ship ONLY runtime files + README.txt (omit all .md, docs\, .github\, book\, tests\, plan.txt, etc.)
+          Copy-Item -LiteralPath "README.txt", "WindowsUtilitiesMenu.bat" -Destination $StageDir -Force
+          Copy-Item -LiteralPath "scripts" -Destination $StageDir -Recurse -Force
 
           # Audit staged files to ensure zero repository/documentation clutter leaked in
           $StagedFiles = Get-ChildItem -Path $StageDir -Recurse -File
           foreach ($F in $StagedFiles) {
             $Rel = $F.FullName.Substring($StageDir.Length + 1)
-            if ($Rel -match '(?i)\.md$' -or $Rel -match '(?i)^(\.git|\.github|docs|book|logs|tests|extras)(\\|$)' -or $Rel -ieq 'plan.txt') {
+            if ($Rel -match '(?i)\.md$' -or $Rel -match '(?i)^(\.git|\.github|docs|book|logs|tests|extras|tools)(\\|$)' -or $Rel -ieq 'plan.txt') {
               throw "Forbidden non-runtime file leaked into release stage: $Rel"
             }
           }
@@ -217,7 +217,7 @@ jobs:
             $BodyLines = [System.Collections.Generic.List[string]]::new()
             $BodyLines.Add("# 🎉 Windows Utilities Menu $Tag")
             $BodyLines.Add("")
-            $BodyLines.Add("> Modular Windows 11 PowerShell 7.x & Batch system utilities suite with headless CLI flags, optional native Desktop context menu integration, and optional Sysinternals Suite auto-install.")
+            $BodyLines.Add("> Extensive Windows 11 PowerShell 7.x & Batch system management CLI and interactive TUI featuring 67 native utilities across 9 categories, live search, safe ``--dry-run`` testing, WinGet maintenance, and pluggable module support.")
             $BodyLines.Add("")
             $BodyLines.Add("## 📊 Release at a glance")
             $BodyLines.Add("")
@@ -252,8 +252,8 @@ jobs:
             $BodyLines.Add("")
             $BodyLines.Add("| Audience | Action | Why |")
             $BodyLines.Add("|---|---|---|")
-            $BodyLines.Add("| New users | Extract ``$ZipName`` and run ``WindowsUtilitiesMenu.bat`` (or ``Install.bat`` to add the Desktop context menu) | Standalone package works interactively, via CLI flags, or from the Desktop right-click menu |")
-            $BodyLines.Add("| Existing users | Extract ``$ZipName`` and re-run ``Install.bat`` (or ``WindowsUtilitiesMenu.bat --install-menu``) | Refreshes deployed scripts in ``%ProgramData%\WindowsUtilitiesMenu`` and regenerates resolved icon paths |")
+            $BodyLines.Add("| New users | Extract ``$ZipName`` and run ``WindowsUtilitiesMenu.bat`` (or ``--list`` / ``--run <id>``) | Standalone portable package powered by native Windows 11 tools and PowerShell 7 |")
+            $BodyLines.Add("| Existing users | Extract ``$ZipName`` over your folder while keeping your custom ``scripts\modules\*.ps1`` packs | Updates built-in scripts without touching your custom drop-in modules or logs |")
             $BodyLines.Add("")
             $BodyLines.Add("Verify archive integrity in PowerShell 7:")
             $BodyLines.Add("")

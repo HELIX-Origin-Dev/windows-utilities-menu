@@ -1,9 +1,0 @@
-Windows Registry Editor Version 5.00
-
-; ============================================================================
-; Enable Shift+Right-Click Only (Extended) Mode for System Utilities (HKLM)
-; Keeps normal Desktop right-click clean; hold Shift + right-click to reveal.
-; ============================================================================
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities]
-"Extended"=""
