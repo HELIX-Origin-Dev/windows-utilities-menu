@@ -10,7 +10,7 @@ Release archives (`windows-utilities-menu-<tag>.zip`) ship **only** runtime file
 - `WindowsUtilitiesMenu.bat`
 - `scripts\` (PowerShell 7 scripts, Batch scripts, and pluggable `scripts\modules\*.ps1`)
 
-Repository-only files (`.md`, `docs\`, `.github\`, `book\`, `tests\`, `logs\`, `plan.txt`, `LICENSE`, `book.toml`) are strictly audited and excluded from the ZIP archive.
+Repository-only files (`.md`, `docs\`, `.github\`, `book\`, `tests\`, `logs\`, `LICENSE`, `book.toml`) are strictly audited and excluded from the ZIP archive.
 
 ## Artifacts Produced
 

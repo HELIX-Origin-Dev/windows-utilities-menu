@@ -13,6 +13,7 @@ mermaid-init.js
 
 # Local workspace / agent scratch files
 HANDOFF.md
+plan.txt
 .opencode/
 .env
 .env.*

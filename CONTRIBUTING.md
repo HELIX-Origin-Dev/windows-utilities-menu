@@ -24,7 +24,7 @@ Contributions are welcome — whether fixing bugs, adding native Windows 11 util
 3. **Preserve Windows CRLF Line Endings:**
    - `.bat`, `.ps1`, and `.txt` files must use CRLF line endings (enforced via `.gitattributes`).
 4. **Preserve `README.txt`:**
-   - `README.txt` is shipped inside standalone release `.zip` archives (where `.md` files, `docs\`, `.github\`, `tests\`, and `plan.txt` are excluded). Update both `README.md` / `docs\` and `README.txt` when user-facing behavior changes.
+   - `README.txt` is shipped inside standalone release `.zip` archives (where `.md` files, `docs\`, `.github\`, and `tests\` are excluded). Update both `README.md` / `docs\` and `README.txt` when user-facing behavior changes.
 
 ---
 

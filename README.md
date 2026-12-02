@@ -8,8 +8,6 @@ An extensive, portable **PowerShell 7.x + Batch** Windows 11 system management C
 2. **Direct Headless CLI Execution** — Pass CLI flags (`--run <action-id>`, `--search <query>`, `--list`, `--dry-run`, `--no-pause`, `--log`) to execute any system tool directly without displaying the menu.
 3. **100% Native Windows 11 Tooling + Pluggable Modules** — Built exclusively on native Windows 11 & PowerShell 7 APIs, with auto-discovered drop-in packs under `scripts/modules/*.ps1`.
 
-See [plan.txt](plan.txt) for the architecture and design specification.
-
 ## CLI Usage
 
 ```bat

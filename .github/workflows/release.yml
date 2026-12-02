@@ -113,7 +113,7 @@ jobs:
           if (Test-Path $DistDir)  { Remove-Item -Path $DistDir  -Recurse -Force }
           New-Item -ItemType Directory -Path $StageDir, $DistDir -Force | Out-Null
 
-          # Strict allowlist: ship ONLY runtime files + README.txt (omit all .md, docs\, .github\, book\, tests\, plan.txt, etc.)
+          # Strict allowlist: ship ONLY runtime files + README.txt (omit all .md, docs\, .github\, book\, tests\, etc.)
           Copy-Item -LiteralPath "README.txt", "WindowsUtilitiesMenu.bat" -Destination $StageDir -Force
           Copy-Item -LiteralPath "scripts" -Destination $StageDir -Recurse -Force
 
@@ -121,7 +121,7 @@ jobs:
           $StagedFiles = Get-ChildItem -Path $StageDir -Recurse -File
           foreach ($F in $StagedFiles) {
             $Rel = $F.FullName.Substring($StageDir.Length + 1)
-            if ($Rel -match '(?i)\.md$' -or $Rel -match '(?i)^(\.git|\.github|docs|book|logs|tests|extras|tools)(\\|$)' -or $Rel -ieq 'plan.txt') {
+            if ($Rel -match '(?i)\.md$' -or $Rel -match '(?i)^(\.git|\.github|docs|book|logs|tests|extras|tools)(\\|$)') {
               throw "Forbidden non-runtime file leaked into release stage: $Rel"
             }
           }
@@ -266,7 +266,7 @@ jobs:
             $BodyLines.Add("| Check | Result | Evidence |")
             $BodyLines.Add("|---|---|---|")
             $BodyLines.Add("| PowerShell 7 AST syntax | passed | Validated $ScriptCount scripts under ``scripts\`` |")
-            $BodyLines.Add("| Runtime package allowlist audit | passed | Staged $StagedCount files; verified 0 ``.md``, ``docs\``, ``.github\``, ``book\``, or ``plan.txt`` leaks |")
+            $BodyLines.Add("| Runtime package allowlist audit | passed | Staged $StagedCount files; verified 0 ``.md``, ``docs\``, ``.github\``, ``book\``, or ``tests\`` leaks |")
             $BodyLines.Add("| Archive & SHA-256 generation | passed | Generated ``$ZipName`` and ``$ZipName.sha256`` |")
             $BodyLines.Add("")
             $BodyLines.Add("## 🔗 Links")
