@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Added
 - **Sleek, Compact PowerShell 7.x TUI & Headless CLI Architecture:** Single-source-of-truth modular catalog (`scripts\catalog.ps1`) powering a flicker-free keyboard-driven TUI (`↑/↓` navigation, `1`–`9` hotkeys, `/` live search across all tools, live `D` Dry-Run and `L` Log toggles, aligned `ADMIN` & CLI-ID columns) and headless CLI flags (`--run`, `--search`, `--list`, `--dry-run`, `--no-pause`, `--log`, `--help`).
 - **Extensive Native Windows 11 System Management Suite (9 Categories · 67 Native Tools):**
@@ -23,3 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - *WinGet Maintenance (5, Pluggable `scripts\modules\09_winget.ps1`)*: Check upgrades, confirmed Upgrade All, Refresh Sources, Export package list to Desktop, and WinGet environment info (`winget-info`).
 - **Safe `--dry-run` Mode & Optional Diagnostic Logging:** Full `--dry-run` (`WUM_DRY_RUN=1`) coverage across all 67 catalog actions, plus `--log [path]` daily rotating logs (`scripts\logger.ps1`) with 30-day pruning.
 - **Release Packaging, Pester 5 CI & Documentation:** Plain-text `README.txt` for lean runtime ZIP releases, Pester 5 test suite (`tests\WindowsUtilitiesMenu.Tests.ps1`), GitHub Actions CI/release/Pages workflows, governance files, and mdBook documentation site under `docs\`.
+
+### Security
+- Least-privilege execution by default; UAC elevation is requested only for actions that require Administrator privileges.
+- Explicit interactive confirmations protect disruptive actions (`reboot-uefi`, `toggle-safe-mode`, `wu-reset`, `net-reset-stack`, `empty-recycle-bin`, `winget-upgrade-all`).
+
+[Unreleased]: https://github.com/HELIX-Origin-Dev/windows-utilities-menu/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/HELIX-Origin-Dev/windows-utilities-menu/commits/v0.1.0
