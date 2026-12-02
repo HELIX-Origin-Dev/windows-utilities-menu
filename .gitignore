@@ -1,0 +1,18 @@
+# Local-only / editor / OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+
+# mdBook local build output & generated mermaid assets
+book/
+mermaid.min.js
+mermaid-init.js
+
+# Local workspace / agent scratch files
+HANDOFF.md
+.opencode/
+.env
+.env.*

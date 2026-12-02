@@ -1,0 +1,43 @@
+name: Feature Request
+description: Suggest a new native Windows 11 utility, external tool integration, CLI flag, or context menu enhancement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Category
+      options:
+        - Native Windows 11 Utility Action
+        - External Tool / Suite Integration (Sysinternals, WinGet, etc.)
+        - CLI Flag / Headless Automation
+        - Desktop Context Menu / Icon Enhancement
+        - Installer / Uninstaller Improvement
+        - Documentation / CI / Release Packaging
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: Describe the Windows 11 maintenance or troubleshooting workflow this feature helps solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working (CLI action ID, interactive menu category, context menu placement, icon, elevation needs).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: design_check
+    attributes:
+      label: Design Alignment
+      options:
+        - label: Works via both interactive menu and CLI flag (--run <id>)
+        - label: Uses official Windows/application icons and safe defaults

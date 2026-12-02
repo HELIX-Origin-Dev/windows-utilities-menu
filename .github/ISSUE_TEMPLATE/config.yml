@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability?
+    url: https://github.com/HELIX-Origin-Dev/windows-utilities-menu/security/policy
+    about: Please review SECURITY.md and report vulnerabilities privately instead of opening a public issue.
+  - name: User Documentation
+    url: https://github.com/HELIX-Origin-Dev/windows-utilities-menu/blob/main/docs/user/getting-started.md
+    about: Check the Getting Started and Troubleshooting guides before opening a question.

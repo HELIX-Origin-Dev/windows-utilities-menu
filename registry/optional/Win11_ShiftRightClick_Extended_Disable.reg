@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================================
+; Disable Shift+Right-Click Only (Extended) Mode for System Utilities (HKLM)
+; Restores "System Utilities" to appear on normal Desktop right-click.
+; ============================================================================
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities]
+"Extended"=-

@@ -1,0 +1,273 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================================
+; Windows Utilities Menu - Core Native Windows 11 Desktop Context Menu
+; Target: HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities
+;
+; Dispatches scripted utilities via CLI flags to the unified launcher:
+;   %ProgramData%\WindowsUtilitiesMenu\WindowsUtilitiesMenu.bat --run <action-id>
+;
+; Run Install.bat for automatic deployment, official Windows Terminal icon
+; resolution, optional Sysinternals Suite auto-install, and classic menu toggle.
+; ============================================================================
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities]
+"MUIVerb"="System Utilities"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-114"
+"SubCommands"=""
+
+; ----------------------------------------------------------------------------
+; 00. Interactive Menu Launcher
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\00_Open_Menu]
+"MUIVerb"="Open Interactive Menu (PowerShell 7)"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-114"
+"CommandFlags"=dword:00000040
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\00_Open_Menu\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\"\""
+
+; ----------------------------------------------------------------------------
+; 01. System Repair
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair]
+"MUIVerb"="System Repair"
+"Icon"="%SystemRoot%\\System32\\rstrui.exe,-155"
+"SubCommands"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\01_DISM_RestoreHealth]
+"MUIVerb"="DISM Restore Image Health (Admin)"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-102"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\01_DISM_RestoreHealth\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run dism-repair\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\02_SFC_ScanNow]
+"MUIVerb"="SFC Scan System Files (Admin)"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-78"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\02_SFC_ScanNow\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run sfc-scan\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\03_Full_Repair]
+"MUIVerb"="Full Repair: DISM + SFC (Admin)"
+"Icon"="%SystemRoot%\\System32\\rstrui.exe,-155"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\03_Full_Repair\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run full-repair\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\04_Component_Cleanup]
+"MUIVerb"="DISM Component Store Cleanup (Admin)"
+"Icon"="%SystemRoot%\\System32\\cleanmgr.exe,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\01_Repair\shell\04_Component_Cleanup\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run dism-cleanup\""
+
+; ----------------------------------------------------------------------------
+; 02. Shell & UI Fixes
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI]
+"MUIVerb"="Shell & UI Fixes"
+"Icon"="%SystemRoot%\\explorer.exe,0"
+"SubCommands"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\01_Restart_Explorer]
+"MUIVerb"="Restart File Explorer"
+"Icon"="%SystemRoot%\\explorer.exe,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\01_Restart_Explorer\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run restart-explorer\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\02_Restart_Start_Menu]
+"MUIVerb"="Restart Start Menu & Search"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-109"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\02_Restart_Start_Menu\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run restart-start-menu\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\03_Restart_Shell_All]
+"MUIVerb"="Restart Explorer & Start Menu (All)"
+"Icon"="%SystemRoot%\\explorer.exe,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\03_Restart_Shell_All\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run restart-shell-all\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\04_Refresh_Icon_Cache]
+"MUIVerb"="Refresh Icon & Thumbnail Cache"
+"Icon"="%SystemRoot%\\System32\\shell32.dll,-238"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\04_Refresh_Icon_Cache\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run refresh-icon-cache\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\05_Kill_Frozen_Tasks]
+"MUIVerb"="Kill Not Responding Tasks"
+"Icon"="%SystemRoot%\\System32\\Taskmgr.exe,0"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\02_ShellUI\shell\05_Kill_Frozen_Tasks\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run kill-frozen-tasks\""
+
+; ----------------------------------------------------------------------------
+; 03. Network & Cleanup
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup]
+"MUIVerb"="Network & Cleanup"
+"Icon"="%SystemRoot%\\System32\\cleanmgr.exe,0"
+"SubCommands"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\01_Flush_DNS]
+"MUIVerb"="Flush DNS Cache (Admin)"
+"Icon"="%SystemRoot%\\System32\\netcenter.dll,-1"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\01_Flush_DNS\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run flush-dns\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\02_Clear_Temp]
+"MUIVerb"="Clear Temporary Files"
+"Icon"="%SystemRoot%\\System32\\cleanmgr.exe,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\02_Clear_Temp\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run clear-temp\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\03_Reset_Print_Spooler]
+"MUIVerb"="Reset Print Spooler (Admin)"
+"Icon"="%SystemRoot%\\System32\\printui.dll,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\03_Reset_Print_Spooler\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run reset-print-spooler\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\04_Clear_Clipboard]
+"MUIVerb"="Clear Clipboard"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-55"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\03_NetworkCleanup\shell\04_Clear_Clipboard\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run clear-clipboard\""
+
+; ----------------------------------------------------------------------------
+; 04. Quick Admin Tools
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools]
+"MUIVerb"="Quick Admin Tools"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-114"
+"CommandFlags"=dword:00000020
+"SubCommands"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\01_Terminal_Admin]
+"MUIVerb"="Windows Terminal (Admin)"
+"Icon"="%SystemRoot%\\System32\\cmd.exe,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\01_Terminal_Admin\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run terminal-admin\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\02_Task_Manager]
+"MUIVerb"="Task Manager"
+"Icon"="%SystemRoot%\\System32\\Taskmgr.exe,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\02_Task_Manager\command]
+@="taskmgr.exe"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\03_Resource_Monitor]
+"MUIVerb"="Resource Monitor"
+"Icon"="%SystemRoot%\\System32\\wdc.dll,-108"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\03_Resource_Monitor\command]
+@="resmon.exe"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\04_Services]
+"MUIVerb"="Services"
+"Icon"="%SystemRoot%\\System32\\filemgmt.dll,0"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\04_Services\command]
+@="mmc.exe services.msc"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\05_Event_Viewer]
+"MUIVerb"="Event Viewer"
+"Icon"="%SystemRoot%\\System32\\miguiresource.dll,0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\05_Event_Viewer\command]
+@="mmc.exe eventvwr.msc"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\06_Device_Manager]
+"MUIVerb"="Device Manager"
+"Icon"="%SystemRoot%\\System32\\devmgr.dll,-201"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\06_Device_Manager\command]
+@="mmc.exe devmgmt.msc"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\07_Registry_Editor]
+"MUIVerb"="Registry Editor (Admin)"
+"Icon"="%SystemRoot%\\regedit.exe,-100"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\04_AdminTools\shell\07_Registry_Editor\command]
+@="regedit.exe"
+
+; ----------------------------------------------------------------------------
+; 05. Power & Boot
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot]
+"MUIVerb"="Power & Boot"
+"Icon"="%SystemRoot%\\System32\\shell32.dll,-28"
+"SubCommands"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot\shell\01_Restart_GPU_Driver]
+"MUIVerb"="Restart Graphics Driver (Win+Ctrl+Shift+B)"
+"Icon"="%SystemRoot%\\System32\\display.dll,-1"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot\shell\01_Restart_GPU_Driver\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run restart-gpu-driver\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot\shell\02_Reboot_UEFI]
+"MUIVerb"="Reboot to UEFI / BIOS (Admin)"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-109"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot\shell\02_Reboot_UEFI\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run reboot-uefi\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot\shell\03_Safe_Mode_Toggle]
+"MUIVerb"="Toggle Safe Mode Boot (Admin)"
+"Icon"="%SystemRoot%\\System32\\msconfig.exe,-3000"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\05_PowerBoot\shell\03_Safe_Mode_Toggle\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run toggle-safe-mode\""
+
+; ----------------------------------------------------------------------------
+; 07. WinGet Package Maintenance (Pluggable Module)
+; ----------------------------------------------------------------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet]
+"MUIVerb"="WinGet Maintenance"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-165"
+"SubCommands"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\01_WinGet_List_Upgrades]
+"MUIVerb"="Check Available Package Upgrades"
+"Icon"="%SystemRoot%\\System32\\shell32.dll,-238"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\01_WinGet_List_Upgrades\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run winget-list-upgrades\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\02_WinGet_Upgrade_All]
+"MUIVerb"="Upgrade All Packages (Confirmed)"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-165"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\02_WinGet_Upgrade_All\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run winget-upgrade-all\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\03_WinGet_Source_Update]
+"MUIVerb"="Refresh WinGet Sources"
+"Icon"="%SystemRoot%\\System32\\netcenter.dll,-1"
+"CommandFlags"=dword:00000020
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\03_WinGet_Source_Update\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run winget-source-update\""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\04_WinGet_Export]
+"MUIVerb"="Export Package List to Desktop"
+"Icon"="%SystemRoot%\\System32\\imageres.dll,-109"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\07_WinGet\shell\04_WinGet_Export\command]
+@="cmd.exe /c \"\"%ProgramData%\\WindowsUtilitiesMenu\\WindowsUtilitiesMenu.bat\" --run winget-export\""

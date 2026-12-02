@@ -1,0 +1,6 @@
+# Ensure Windows batch, registry, PowerShell, and release text files use CRLF
+*.bat text eol=crlf
+*.reg text eol=crlf
+*.ps1 text eol=crlf
+*.txt text eol=crlf
+*.md text eol=lf

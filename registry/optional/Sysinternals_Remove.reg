@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================================
+; Windows Utilities Menu - Remove Optional Sysinternals Suite Submenu
+; Leaves the core native Windows 11 System Utilities menu intact.
+; ============================================================================
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DesktopBackground\Shell\WindowsUtilities\shell\06_Sysinternals]
