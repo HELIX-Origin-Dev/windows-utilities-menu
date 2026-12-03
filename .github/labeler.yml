@@ -1,0 +1,41 @@
+# Path-based PR labeling rules for HELIX-Origin-Dev/windows-utilities-menu (actions/labeler v7)
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - 'README.txt'
+          - 'book.toml'
+          - 'docs/**'
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/workflows/**'
+          - '.github/labeler.yml'
+          - '.github/dependabot.yml'
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'tests/**'
+
+area:core:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'scripts/_common.bat'
+          - 'scripts/logger.ps1'
+          - 'scripts/ps/**'
+          - 'scripts/*.bat'
+
+area:catalog:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'scripts/catalog.ps1'
+          - 'scripts/modules/**'
+
+area:ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'scripts/menu.ps1'
+          - 'scripts/ps/_ui-helpers.ps1'
+          - 'WindowsUtilitiesMenu.bat'
